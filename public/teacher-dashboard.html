@@ -1,0 +1,1596 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teacher Dashboard</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #f3f6fb;
+    color: #243247;
+}
+
+header {
+    background: linear-gradient(120deg, #102b50, #1d4e89);
+    color: white;
+    padding: 22px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+header h1 { font-size: 27px; }
+header p { color: #d7e5f7; margin-top: 5px; }
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logout-btn, .menu-btn {
+    background: white;
+    color: #173b68;
+    border: none;
+    padding: 11px 17px;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.menu-area { position: relative; }
+
+.menu-btn {
+    font-size: 22px;
+    padding: 5px 14px;
+}
+
+.dropdown {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: 48px;
+    width: 210px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 8px 25px #102b5030;
+    overflow: hidden;
+    z-index: 10;
+}
+
+.dropdown.show { display: block; }
+
+.dropdown button {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 13px 16px;
+    background: white;
+    color: #243247;
+    border-radius: 0;
+}
+
+.dropdown button:hover {
+    background: #edf4fc;
+    color: #174b86;
+}
+
+.container {
+    width: 92%;
+    max-width: 1350px;
+    margin: 28px auto;
+}
+
+.welcome { margin-bottom: 22px; }
+
+.welcome h2 {
+    color: #173b68;
+    font-size: 23px;
+}
+
+.welcome p {
+    color: #718096;
+    margin-top: 5px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 17px;
+    margin-bottom: 25px;
+}
+
+.stat-card {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 18px rgba(25,50,80,.06);
+    border-left: 4px solid #3478ce;
+}
+
+.stat-card p {
+    color: #718096;
+    font-size: 14px;
+}
+
+.stat-card h2 {
+    font-size: 29px;
+    margin-top: 8px;
+    color: #173b68;
+}
+
+.section {
+    background: white;
+    padding: 25px;
+    border-radius: 13px;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 18px rgba(25,50,80,.07);
+}
+
+.section h2 {
+    color: #173b68;
+    margin-bottom: 20px;
+    font-size: 21px;
+}
+
+.section h3 {
+    color: #334b68;
+    margin: 20px 0 12px;
+}
+
+.attendance-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 15px;
+}
+
+.date-field { width: 220px; }
+
+label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 7px;
+}
+
+input, select {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    font-size: 14px;
+    background: white;
+}
+
+input:focus, select:focus {
+    outline: none;
+    border-color: #3478ce;
+}
+
+button {
+    background: #2465ad;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 7px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+button:hover { background: #174b86; }
+
+.table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    min-width: 700px;
+    border-collapse: collapse;
+    margin-top: 12px;
+}
+
+th, td {
+    border-bottom: 1px solid #e2e8f0;
+    padding: 13px 11px;
+    text-align: left;
+}
+
+th {
+    background: #173b68;
+    color: white;
+    white-space: nowrap;
+}
+
+tbody tr:nth-child(even) { background: #f7f9fc; }
+tbody tr:hover { background: #edf4fc; }
+
+.attendanceStatus {
+    min-width: 125px;
+    font-weight: 600;
+}
+
+.save-btn { margin-top: 20px; }
+
+.danger-btn { background: #c0392b; }
+.danger-btn:hover { background: #962d22; }
+
+.success-btn { background: #218653; }
+.success-btn:hover { background: #17683e; }
+
+.reset-btn {
+    background: #8054b8;
+    margin: 3px;
+}
+
+.reset-btn:hover { background: #603b91; }
+
+.result {
+    margin-top: 14px;
+    font-weight: 600;
+    color: #17683e;
+}
+
+#studentManagementSection[hidden] {
+    display: none;
+}
+
+#studentForm { max-width: 600px; }
+
+#studentForm input { margin-bottom: 12px; }
+#studentForm label { margin-top: 10px; }
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #718096;
+}
+
+@media(max-width: 850px) {
+    .stats { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media(max-width: 550px) {
+    header { padding: 18px; }
+    header h1 { font-size: 21px; }
+    .container { width: 95%; margin: 18px auto; }
+    .section { padding: 16px; }
+    .stats { gap: 10px; }
+    .stat-card { padding: 14px; }
+    .stat-card h2 { font-size: 24px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div>
+        <h1>Teacher Dashboard</h1>
+        <p>Student Attendance Management System</p>
+    </div>
+
+    <div class="header-actions">
+        <div class="menu-area">
+            <button class="menu-btn" id="menuBtn" title="More options">⋮</button>
+
+            <div class="dropdown" id="dropdownMenu">
+                <button id="addStudentMenu">＋ Add Student</button>
+                <button id="manageStudentsMenu">☷ Manage Students</button>
+            </div>
+        </div>
+
+        <button class="logout-btn" id="logoutBtn">Logout</button>
+    </div>
+</header>
+
+<main class="container">
+
+    <div class="welcome">
+        <h2>Welcome, Teacher!</h2>
+        <p>Manage your students and daily attendance.</p>
+    </div>
+
+    <div class="stats">
+        <div class="stat-card">
+            <p>Active Students</p>
+            <h2 id="totalStudents">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Present Selected</p>
+            <h2 id="presentCount">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Absent Selected</p>
+            <h2 id="absentCount">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Leave Selected</p>
+            <h2 id="leaveCount">0</h2>
+        </div>
+    </div>
+
+    <!-- DAILY ATTENDANCE -->
+
+    <section class="section">
+
+        <div class="attendance-top">
+            <div>
+                <h2>Daily Attendance</h2>
+                <p style="color:#718096;">Select attendance for each student.</p>
+            </div>
+
+            <div class="date-field">
+                <label for="attendanceDate">Attendance Date</label>
+                <input type="date" id="attendanceDate">
+            </div>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Student Name</th>
+                        <th>Roll Number</th>
+                        <th>Class</th>
+                        <th>Yesterday Status</th>
+                        <th>Today's Attendance</th>
+                    </tr>
+                </thead>
+
+                <tbody id="studentList">
+                    <tr>
+                        <td colspan="5">Students loading...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <button id="saveAttendance" class="save-btn">
+            Save Attendance
+        </button>
+
+        <p id="result" class="result"></p>
+
+    </section>
+
+    <!-- ATTENDANCE HISTORY -->
+
+    <section class="section" id="attendanceHistorySection">
+
+        <h2>Student Attendance History</h2>
+
+        <div style="max-width:400px; margin-bottom:20px;">
+
+            <label for="historyStudent">Select Student</label>
+
+            <select id="historyStudent">
+                <option value="">Select a student</option>
+            </select>
+
+            <button id="loadHistoryBtn" style="margin-top:12px;">
+                View Attendance History
+            </button>
+
+        </div>
+
+        <div class="table-wrap">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Attendance Date</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="attendanceHistoryList">
+                    <tr>
+                        <td colspan="3">Select a student to view history.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+        </div>
+
+        <p id="historyResult" class="result"></p>
+
+    </section>
+
+    <!-- LEAVE REQUESTS -->
+
+    <section class="section">
+        <h2>Student Leave Requests</h2>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Student Name</th>
+                        <th>Roll Number</th>
+                        <th>Start Date</th>
+                        <th>End Date</th>
+                        <th>Reason</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="leaveRequestsList">
+                    <tr>
+                        <td colspan="7">Leave requests loading...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- STUDENT MANAGEMENT -->
+
+    <section class="section" id="studentManagementSection" hidden>
+
+        <h2>Student Management</h2>
+
+        <div id="addStudentArea">
+            <h3>Add New Student</h3>
+
+            <form id="studentForm">
+
+                <label>Student Name</label>
+                <input type="text" id="studentName" required>
+
+                <label>Username</label>
+                <input type="text" id="studentUsername"
+                       autocomplete="off" required>
+
+                <label>Password</label>
+                <input type="password" id="studentPassword"
+                       autocomplete="new-password" required>
+
+                <label>Roll Number</label>
+                <input type="text" id="studentRoll" required>
+
+                <label>Class / Course Name</label>
+                <input
+                    type="text"
+                    id="studentClassName"
+                    placeholder="e.g. Digital Marketing"
+                    required
+                >
+
+                <button type="submit">Add Student</button>
+            </form>
+
+            <p id="studentResult" class="result"></p>
+        </div>
+
+        <hr style="margin:25px 0; border:0; border-top:1px solid #e2e8f0;">
+
+        <h3>All Students</h3>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Username</th>
+                        <th>Roll Number</th>
+                        <th>Class</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="manageStudentsList">
+                    <tr>
+                        <td colspan="7">Students loading...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    Student Attendance Management System
+</footer>
+<script>
+
+// ==================================
+// DATE SET KARO
+// ==================================
+
+const today = new Date();
+
+const localDate =
+    today.getFullYear() + "-" +
+    String(today.getMonth() + 1).padStart(2, "0") + "-" +
+    String(today.getDate()).padStart(2, "0");
+
+document.getElementById("attendanceDate").value = localDate;
+
+
+// ==================================
+// THREE DOT MENU
+// ==================================
+
+const menuBtn = document.getElementById("menuBtn");
+const dropdownMenu = document.getElementById("dropdownMenu");
+
+const managementSection =
+    document.getElementById("studentManagementSection");
+
+menuBtn.addEventListener("click", function() {
+    dropdownMenu.classList.toggle("show");
+});
+
+document.addEventListener("click", function(event) {
+    if (!event.target.closest(".menu-area")) {
+        dropdownMenu.classList.remove("show");
+    }
+});
+
+function openStudentManagement(target) {
+
+    managementSection.hidden = false;
+    dropdownMenu.classList.remove("show");
+
+    managementSection.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+
+    loadManagedStudents();
+
+    if (target === "add") {
+        document.getElementById("studentName").focus();
+    }
+}
+
+document.getElementById("addStudentMenu").addEventListener("click", function() {
+    openStudentManagement("add");
+});
+
+document.getElementById("manageStudentsMenu").addEventListener("click", function() {
+    openStudentManagement("manage");
+});
+
+
+// ==================================
+// TEACHER SESSION CHECK
+// ==================================
+
+async function checkTeacherSession() {
+
+    try {
+
+        const response = await fetch("/api/auth/check-session");
+        const data = await response.json();
+
+        if (!response.ok || !data.success ||
+            !data.teacher || data.teacher.role !== "teacher") {
+
+            window.location.replace("index.html");
+            return false;
+        }
+
+        return true;
+
+    } catch (error) {
+
+        console.log("Session Error:", error);
+
+        document.body.innerHTML =
+            "<h2>Dashboard Error: " + error.message + "</h2>";
+
+        return false;
+    }
+}
+
+
+// ==================================
+// LOGOUT
+// ==================================
+
+document.getElementById("logoutBtn").addEventListener("click", async function() {
+
+    try {
+
+        const response = await fetch("/api/auth/logout", {
+            method: "POST"
+        });
+
+        if (response.ok) {
+            window.location.replace("index.html");
+        } else {
+            alert("Logout nahi ho saka!");
+        }
+
+    } catch (error) {
+        alert("Server connection failed!");
+    }
+
+});
+
+
+// ==================================
+// ATTENDANCE SUMMARY UPDATE
+// ==================================
+
+function updateAttendanceCounts() {
+
+    const selects = document.querySelectorAll(".attendanceStatus");
+
+    let present = 0;
+    let absent = 0;
+    let leave = 0;
+
+    selects.forEach(function(select) {
+
+        if (select.value === "Present") present++;
+        if (select.value === "Absent") absent++;
+        if (select.value === "Leave") leave++;
+
+    });
+
+    document.getElementById("totalStudents").textContent = selects.length;
+    document.getElementById("presentCount").textContent = present;
+    document.getElementById("absentCount").textContent = absent;
+    document.getElementById("leaveCount").textContent = leave;
+}
+
+
+// ==================================
+// STUDENTS AUR YESTERDAY ATTENDANCE LOAD
+// ==================================
+
+
+// ==================================
+// STUDENTS AUR ATTENDANCE LOAD
+// ==================================
+
+async function loadStudents() {
+
+    try {
+
+        const response = await fetch("/api/students");
+        const data = await response.json();
+
+        const studentList = document.getElementById("studentList");
+        const attendanceDate = document.getElementById("attendanceDate");
+
+        if (!response.ok) {
+            studentList.innerHTML =
+                "<tr><td colspan='5'>Please login as teacher!</td></tr>";
+            return;
+        }
+
+        if (!attendanceDate.value) {
+            attendanceDate.value = localDate;
+        }
+
+        const selectedDate = attendanceDate.value;
+
+        // Yesterday attendance load karo
+        const yesterdayResponse = await fetch(
+            `/api/attendance/yesterday/${selectedDate}`
+        );
+
+        const yesterdayData = await yesterdayResponse.json();
+
+        if (!yesterdayResponse.ok) {
+            throw new Error(
+                yesterdayData.message || "Yesterday attendance load nahi hui!"
+            );
+        }
+
+        // Selected date ki saved attendance load karo
+        const todayResponse = await fetch(
+            `/api/attendance/by-date/${selectedDate}`
+        );
+
+        const todayData = await todayResponse.json();
+
+        if (!todayResponse.ok) {
+            throw new Error(
+                todayData.message || "Today's attendance load nahi hui!"
+            );
+        }
+
+        studentList.innerHTML = "";
+
+        const activeStudents = data.students.filter(function(student) {
+            return Number(student.is_active) === 1;
+        });
+
+        // Yesterday records
+        const yesterdayRecords = {};
+
+        yesterdayData.students.forEach(function(student) {
+            yesterdayRecords[student.id] = student.yesterday_status;
+        });
+
+        // Today's saved records
+        const todayRecords = {};
+
+        todayData.records.forEach(function(record) {
+            todayRecords[record.student_id] = record.status;
+        });
+
+        // History dropdown
+        const historyStudent = document.getElementById("historyStudent");
+
+        historyStudent.innerHTML =
+            '<option value="">Select a student</option>';
+
+        activeStudents.forEach(function(student) {
+
+            const option = document.createElement("option");
+
+            option.value = student.id;
+
+            option.textContent =
+                student.student_name + " (" + student.roll_number + ")";
+
+            historyStudent.appendChild(option);
+
+        });
+
+        if (activeStudents.length === 0) {
+
+            studentList.innerHTML =
+                "<tr><td colspan='5'>No active students found!</td></tr>";
+
+            updateAttendanceCounts();
+            return;
+        }
+
+        // Student rows
+        activeStudents.forEach(function(student) {
+
+            const row = document.createElement("tr");
+
+            const nameCell = document.createElement("td");
+            nameCell.textContent = student.student_name;
+
+            const rollCell = document.createElement("td");
+            rollCell.textContent = student.roll_number;
+
+            const classCell = document.createElement("td");
+            classCell.textContent =
+                student.class_name || student.class_id || "-";
+
+            const yesterdayCell = document.createElement("td");
+            yesterdayCell.textContent =
+                yesterdayRecords[student.id] || "Not Marked";
+
+            // Today's attendance dropdown
+            const attendanceCell = document.createElement("td");
+
+            const select = document.createElement("select");
+
+            select.className = "attendanceStatus";
+            select.dataset.id = student.id;
+
+            // Default option
+            const notMarkedOption = document.createElement("option");
+
+            notMarkedOption.value = "";
+            notMarkedOption.textContent = "Not Marked";
+
+            select.appendChild(notMarkedOption);
+
+            // Attendance statuses
+            ["Present", "Absent", "Leave"].forEach(function(status) {
+
+                const option = document.createElement("option");
+
+                option.value = status;
+                option.textContent = status;
+
+                select.appendChild(option);
+
+            });
+
+            // Database se saved status select karo
+            select.value = todayRecords[student.id] || "";
+
+            select.addEventListener("change", updateAttendanceCounts);
+
+            attendanceCell.appendChild(select);
+
+            row.appendChild(nameCell);
+            row.appendChild(rollCell);
+            row.appendChild(classCell);
+            row.appendChild(yesterdayCell);
+            row.appendChild(attendanceCell);
+
+            studentList.appendChild(row);
+
+        });
+
+        updateAttendanceCounts();
+
+    } catch (error) {
+
+        console.log("Student Error:", error);
+
+        document.getElementById("studentList").innerHTML =
+            "<tr><td colspan='5'>" + error.message + "</td></tr>";
+    }
+}
+
+
+// ==================================
+// NAYA STUDENT ADD KARO
+// ==================================
+
+document.getElementById("studentForm").addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const studentName = document.getElementById("studentName").value;
+    const username = document.getElementById("studentUsername").value;
+    const password = document.getElementById("studentPassword").value;
+    const rollNumber = document.getElementById("studentRoll").value;
+    const className = document.getElementById("studentClassName").value;
+
+    try {
+
+        const response = await fetch("/api/students", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                student_name: studentName,
+                username: username,
+                password: password,
+                roll_number: rollNumber,
+                class_name: className
+            })
+        });
+
+        const data = await response.json();
+
+        document.getElementById("studentResult").textContent = data.message;
+
+        if (response.ok) {
+
+            document.getElementById("studentForm").reset();
+
+            loadStudents();
+            loadManagedStudents();
+        }
+
+    } catch (error) {
+
+        document.getElementById("studentResult").textContent =
+            "Student add nahi ho saka!";
+
+        console.log("ADD STUDENT ERROR:", error);
+    }
+});
+
+
+// ==================================
+// STUDENT MANAGEMENT LIST
+// ==================================
+
+async function loadManagedStudents() {
+
+    try {
+
+        const response = await fetch("/api/students");
+        const data = await response.json();
+
+        const table = document.getElementById("manageStudentsList");
+
+        if (!response.ok) {
+            table.innerHTML =
+                "<tr><td colspan='7'>Please login as teacher!</td></tr>";
+            return;
+        }
+
+        table.innerHTML = "";
+
+        if (data.students.length === 0) {
+            table.innerHTML =
+                "<tr><td colspan='7'>No students found!</td></tr>";
+            return;
+        }
+
+        data.students.forEach(function(student) {
+
+            const row = document.createElement("tr");
+
+            const values = [
+                student.id,
+                student.student_name,
+                student.username || "-",
+                student.roll_number,
+                (student.class_name || "Class") +
+                (student.section ? " - " + student.section : "")
+            ];
+
+            values.forEach(function(value) {
+
+                const cell = document.createElement("td");
+                cell.textContent = value;
+
+                row.appendChild(cell);
+
+            });
+
+            const statusCell = document.createElement("td");
+
+            const isActive = Number(student.is_active) === 1;
+
+            statusCell.textContent = isActive ? "Active" : "Inactive";
+
+            row.appendChild(statusCell);
+
+            const actionCell = document.createElement("td");
+
+            // EDIT BUTTON
+
+            const editButton = document.createElement("button");
+
+            editButton.textContent = "Edit";
+
+            editButton.addEventListener("click", function() {
+                editStudent(student);
+            });
+
+            actionCell.appendChild(editButton);
+
+            // RESET PASSWORD BUTTON
+
+            const resetButton = document.createElement("button");
+
+            resetButton.textContent = "Reset Password";
+            resetButton.className = "reset-btn";
+
+            resetButton.addEventListener("click", function() {
+                resetStudentPassword(student.id, student.student_name);
+            });
+
+            actionCell.appendChild(resetButton);
+
+            // ACTIVATE / DEACTIVATE BUTTON
+
+            const statusButton = document.createElement("button");
+
+            if (isActive) {
+
+                statusButton.textContent = "Deactivate";
+                statusButton.className = "danger-btn";
+
+                statusButton.addEventListener("click", function() {
+                    deleteStudent(student.id);
+                });
+
+            } else {
+
+                statusButton.textContent = "Activate";
+                statusButton.className = "success-btn";
+
+                statusButton.addEventListener("click", function() {
+                    activateStudent(student.id);
+                });
+            }
+
+            actionCell.appendChild(statusButton);
+
+            row.appendChild(actionCell);
+
+            table.appendChild(row);
+
+        });
+
+    } catch (error) {
+
+        console.log("LOAD MANAGED STUDENTS ERROR:", error);
+
+        document.getElementById("manageStudentsList").innerHTML =
+            "<tr><td colspan='7'>Students load nahi ho sake!</td></tr>";
+    }
+}
+
+
+// ==================================
+// STUDENT PASSWORD RESET
+// ==================================
+
+async function resetStudentPassword(studentId, studentName) {
+
+    const newPassword = prompt(
+        "Student " + studentName + " ke liye naya password enter karein:"
+    );
+
+    if (newPassword === null) return;
+
+    if (newPassword.trim().length < 8) {
+        alert("Password kam az kam 8 characters ka hona chahiye!");
+        return;
+    }
+
+    const confirmPassword = prompt("Naya password dobara enter karein:");
+
+    if (confirmPassword === null) return;
+
+    if (newPassword !== confirmPassword) {
+        alert("Dono passwords match nahi karte!");
+        return;
+    }
+
+    const confirmReset = confirm(
+        "Kya aap waqai is student ka password reset karna chahte hain?"
+    );
+
+    if (!confirmReset) return;
+
+    try {
+
+        const response = await fetch(
+            `/api/students/${studentId}/reset-password`,
+            {
+                method: "PUT",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    password: newPassword
+                })
+            }
+        );
+
+        const data = await response.json();
+
+        if (response.ok) {
+            alert("Student ka password successfully reset ho gaya!");
+        } else {
+            alert(data.message || "Password reset nahi ho saka!");
+        }
+
+    } catch (error) {
+
+        console.log("RESET PASSWORD ERROR:", error);
+
+        alert("Server connection failed!");
+    }
+}
+
+
+// ==================================
+// STUDENT EDIT
+// ==================================
+
+async function editStudent(student) {
+
+    const newName = prompt("Student ka naya naam:", student.student_name);
+    if (newName === null) return;
+
+    const newRoll = prompt("Naya Roll Number:", student.roll_number);
+    if (newRoll === null) return;
+
+    const newClass = prompt(
+        "Naya Class / Course Name:",
+        student.class_name || ""
+    );
+
+    if (newClass === null) return;
+
+    if (!newName.trim() || !newRoll.trim() || !newClass.trim()) {
+
+        alert("Please valid student information enter karein!");
+        return;
+    }
+
+    try {
+
+        const response = await fetch(`/api/students/${student.id}`, {
+            method: "PUT",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                student_name: newName.trim(),
+                roll_number: newRoll.trim(),
+                class_name: newClass.trim()
+            })
+        });
+
+        const data = await response.json();
+
+        alert(data.message);
+
+        if (response.ok) {
+            loadManagedStudents();
+            loadStudents();
+        }
+
+    } catch (error) {
+
+        alert("Student update nahi ho saka!");
+
+        console.log("EDIT STUDENT ERROR:", error);
+    }
+}
+
+
+// ==================================
+// STUDENT DEACTIVATE
+// ==================================
+
+async function deleteStudent(id) {
+
+    const confirmDeactivate = confirm(
+        "Kya aap is student ko deactivate karna chahte hain? Attendance history محفوظ rahegi."
+    );
+
+    if (!confirmDeactivate) return;
+
+    try {
+
+        const response = await fetch(`/api/students/${id}`, {
+            method: "DELETE"
+        });
+
+        const data = await response.json();
+
+        alert(data.message);
+
+        if (response.ok) {
+            loadManagedStudents();
+            loadStudents();
+        }
+
+    } catch (error) {
+
+        alert("Student deactivate nahi ho saka!");
+
+        console.log("DEACTIVATE ERROR:", error);
+    }
+}
+
+
+// ==================================
+// STUDENT ACTIVATE
+// ==================================
+
+async function activateStudent(id) {
+
+    const confirmActivate = confirm(
+        "Kya aap is student ko dobara activate karna chahte hain?"
+    );
+
+    if (!confirmActivate) return;
+
+    try {
+
+        const response = await fetch(`/api/students/${id}/activate`, {
+            method: "PUT"
+        });
+
+        const data = await response.json();
+
+        alert(data.message);
+
+        if (response.ok) {
+            loadManagedStudents();
+            loadStudents();
+        }
+
+    } catch (error) {
+
+        alert("Student activate nahi ho saka!");
+
+        console.log("ACTIVATE ERROR:", error);
+    }
+}
+
+
+// ==================================
+// ATTENDANCE SAVE
+// ==================================
+
+
+ // ==================================
+ // ATTENDANCE SAVE
+ // ==================================
+
+document.getElementById("saveAttendance").addEventListener("click", async function() {
+
+    const date = document.getElementById("attendanceDate").value;
+
+    if (!date) {
+        alert("Please select attendance date!");
+        return;
+    }
+
+    const students = document.querySelectorAll(".attendanceStatus");
+
+    if (students.length === 0) {
+        alert("Attendance ke liye koi active student nahi hai!");
+        return;
+    }
+
+    const markedStudents = Array.from(students).filter(function(student) {
+        return student.value !== "";
+    });
+
+    if (markedStudents.length === 0) {
+        alert("Pehle kam az kam ek student ki attendance mark karein!");
+        return;
+    }
+
+    try {
+
+        for (const student of markedStudents) {
+
+            const response = await fetch("/api/attendance/mark", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    student_id: student.dataset.id,
+                    attendance_date: date,
+                    status: student.value
+                })
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.message || "Attendance save nahi hui!");
+            }
+        }
+
+        document.getElementById("result").textContent =
+            "Attendance successfully saved!";
+
+        await loadStudents();
+
+    } catch (error) {
+
+        document.getElementById("result").textContent =
+            "Error: " + error.message;
+
+        console.log("ATTENDANCE SAVE ERROR:", error);
+    }
+});
+
+
+// ==================================
+// LEAVE REQUESTS LOAD
+// ==================================
+
+async function loadLeaveRequests() {
+
+    try {
+
+        const response = await fetch("/api/attendance/leave-requests");
+        const data = await response.json();
+
+        const table = document.getElementById("leaveRequestsList");
+
+        if (!response.ok) {
+            table.innerHTML =
+                "<tr><td colspan='7'>Please login as teacher!</td></tr>";
+            return;
+        }
+
+        table.innerHTML = "";
+
+        if (data.requests.length === 0) {
+            table.innerHTML =
+                "<tr><td colspan='7'>No leave requests found!</td></tr>";
+            return;
+        }
+
+        data.requests.forEach(function(request) {
+
+            const row = document.createElement("tr");
+
+            const values = [
+                request.student_name,
+                request.roll_number,
+                request.start_date,
+                request.end_date,
+                request.reason,
+                request.status
+            ];
+
+            values.forEach(function(value) {
+
+                const cell = document.createElement("td");
+                cell.textContent = value;
+
+                row.appendChild(cell);
+
+            });
+
+            const actionCell = document.createElement("td");
+
+            if (request.status === "Pending") {
+
+                const approveButton = document.createElement("button");
+
+                approveButton.textContent = "Approve";
+                approveButton.className = "success-btn";
+
+                approveButton.addEventListener("click", function() {
+                    reviewLeaveRequest(request.id, "Approved");
+                });
+
+                const rejectButton = document.createElement("button");
+
+                rejectButton.textContent = "Reject";
+                rejectButton.className = "danger-btn";
+
+                rejectButton.addEventListener("click", function() {
+                    reviewLeaveRequest(request.id, "Rejected");
+                });
+
+                actionCell.appendChild(approveButton);
+                actionCell.appendChild(document.createTextNode(" "));
+                actionCell.appendChild(rejectButton);
+
+            } else {
+
+                actionCell.textContent = "Reviewed";
+            }
+
+            row.appendChild(actionCell);
+
+            table.appendChild(row);
+        });
+
+    } catch (error) {
+
+        console.log("Leave Request Error:", error);
+
+        document.getElementById("leaveRequestsList").innerHTML =
+            "<tr><td colspan='7'>Leave requests load nahi ho sake!</td></tr>";
+    }
+}
+
+
+// ==================================
+// LEAVE REQUEST APPROVE / REJECT
+// ==================================
+
+async function reviewLeaveRequest(id, status) {
+
+    try {
+
+        const response = await fetch(
+            "/api/attendance/leave-request/" + id,
+            {
+                method: "PUT",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    status: status
+                })
+            }
+        );
+
+        const data = await response.json();
+
+        document.getElementById("result").textContent = data.message;
+
+        if (response.ok) {
+            loadLeaveRequests();
+        }
+
+    } catch (error) {
+
+        document.getElementById("result").textContent =
+            "Leave request update nahi ho saki!";
+
+        console.log("LEAVE REVIEW ERROR:", error);
+    }
+}
+
+
+// ==================================
+// STUDENT ATTENDANCE HISTORY
+// ==================================
+
+document.getElementById("loadHistoryBtn").addEventListener("click", async function() {
+
+    const studentId = document.getElementById("historyStudent").value;
+
+    const table = document.getElementById("attendanceHistoryList");
+    const result = document.getElementById("historyResult");
+
+    if (!studentId) {
+        result.textContent = "Please select a student!";
+        return;
+    }
+
+    try {
+
+        result.textContent = "Loading history...";
+
+        const response = await fetch(`/api/attendance/history/${studentId}`);
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.message || "History load nahi ho saki!");
+        }
+
+        table.innerHTML = "";
+
+        if (data.records.length === 0) {
+
+            table.innerHTML =
+                "<tr><td colspan='3'>No attendance records found!</td></tr>";
+
+            result.textContent = "";
+            return;
+        }
+
+        data.records.forEach(function(record) {
+
+            const row = document.createElement("tr");
+
+            // Attendance Date
+
+            const dateCell = document.createElement("td");
+            dateCell.textContent = record.attendance_date;
+
+            // Attendance Status
+
+            const statusCell = document.createElement("td");
+            statusCell.textContent = record.status;
+
+            // Action Cell
+
+            const actionCell = document.createElement("td");
+
+            const editButton = document.createElement("button");
+            editButton.textContent = "Edit";
+
+            editButton.addEventListener("click", async function() {
+
+                const newStatus = prompt(
+                    "New status enter karein: Present, Absent, ya Leave",
+                    record.status
+                );
+
+                if (newStatus === null) {
+                    return;
+                }
+
+                const cleanStatus = newStatus.trim();
+
+                if (!["Present", "Absent", "Leave"].includes(cleanStatus)) {
+
+                    alert("Invalid status! Present, Absent ya Leave likhein.");
+                    return;
+                }
+
+                if (cleanStatus === record.status) {
+
+                    alert("Attendance pehle se isi status par hai!");
+                    return;
+                }
+
+                const confirmCorrection = confirm(
+                    "Kya aap waqai attendance ko " + cleanStatus +
+                    " mein change karna chahte hain?"
+                );
+
+                if (!confirmCorrection) {
+                    return;
+                }
+
+                try {
+
+                    const correctionResponse = await fetch(
+                        `/api/attendance/correction/${record.id}`,
+                        {
+                            method: "PUT",
+                            headers: {
+                                "Content-Type": "application/json"
+                            },
+                            body: JSON.stringify({
+                                status: cleanStatus
+                            })
+                        }
+                    );
+
+                    const correctionData = await correctionResponse.json();
+
+                    if (!correctionResponse.ok) {
+
+                        alert(
+                            correctionData.message ||
+                            "Attendance correct nahi ho saki!"
+                        );
+
+                        return;
+                    }
+
+                    alert("Attendance corrected successfully!");
+
+                    // Updated history dobara load karo
+
+                    document.getElementById("loadHistoryBtn").click();
+
+                } catch (error) {
+
+                    alert("Server connection failed!");
+
+                    console.log("CORRECTION ERROR:", error);
+                }
+
+            });
+
+            actionCell.appendChild(editButton);
+
+            row.appendChild(dateCell);
+            row.appendChild(statusCell);
+            row.appendChild(actionCell);
+
+            table.appendChild(row);
+
+        });
+
+        result.textContent =
+            "History loaded for " + data.student.student_name;
+
+    } catch (error) {
+
+        result.textContent = error.message;
+
+        console.log("HISTORY ERROR:", error);
+    }
+
+});
+
+
+// ==================================
+// DASHBOARD START
+// ==================================
+
+async function startDashboard() {
+
+    const isTeacherLoggedIn = await checkTeacherSession();
+
+    if (!isTeacherLoggedIn) return;
+
+    loadStudents();
+    loadLeaveRequests();
+}
+
+startDashboard();
+
+</script>
+</body>
+</html>

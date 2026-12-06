@@ -1,0 +1,560 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard</title>
+
+    <style>
+        :root {
+            --blue: #1e4fd8;
+            --blue-dark: #153a9f;
+            --blue-light: #e8efff;
+            --red: #d62839;
+            --red-dark: #a81d2b;
+            --text: #1b2437;
+            --border: #c9d4ee;
+            --bg: #f3f6fc;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        /* Headings */
+        h1 {
+            background: linear-gradient(90deg, var(--blue-dark), var(--blue));
+            color: #fff;
+            padding: 18px 24px;
+            border-radius: 10px;
+            border-bottom: 5px solid var(--red);
+            margin-top: 0;
+            font-size: 28px;
+        }
+
+        h2 {
+            color: var(--blue-dark);
+            border-left: 6px solid var(--red);
+            padding-left: 12px;
+            margin-top: 30px;
+        }
+
+        h3 {
+            color: var(--blue);
+            margin-bottom: 8px;
+        }
+
+        /* Info text */
+        p {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--blue);
+            padding: 8px 14px;
+            border-radius: 6px;
+            margin: 8px 0;
+        }
+
+        p span {
+            font-weight: 700;
+            color: var(--blue-dark);
+        }
+
+        #absentDays {
+            color: var(--red);
+        }
+
+        #percentage {
+            color: var(--red-dark);
+            font-size: 1.1em;
+        }
+
+        /* Form */
+        form {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-top: 4px solid var(--blue);
+            border-radius: 10px;
+            padding: 20px;
+        }
+
+        label {
+            font-weight: 600;
+            color: var(--blue-dark);
+        }
+
+        input[type="date"],
+        textarea {
+            width: 100%;
+            padding: 10px;
+            margin-top: 6px;
+            border: 2px solid var(--border);
+            border-radius: 6px;
+            font-size: 15px;
+            font-family: inherit;
+            color: var(--text);
+            background: #fff;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        input[type="date"]:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--blue);
+            box-shadow: 0 0 0 3px rgba(30, 79, 216, 0.2);
+        }
+
+        ::placeholder {
+            color: #8a94ad;
+        }
+
+        /* Buttons */
+        button {
+            background: var(--blue);
+            color: #fff;
+            border: none;
+            padding: 11px 22px;
+            border-radius: 6px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.1s;
+        }
+
+        button:hover {
+            background: var(--blue-dark);
+        }
+
+        button:active {
+            transform: scale(0.97);
+        }
+
+        #logoutBtn {
+            background: var(--red);
+            margin: 10px 0 20px;
+        }
+
+        #logoutBtn:hover {
+            background: var(--red-dark);
+        }
+
+        /* Result message */
+        #leaveResult {
+            background: var(--blue-light);
+            color: var(--blue-dark);
+            border: 1px dashed var(--blue);
+            padding: 12px 16px;
+            border-radius: 6px;
+            font-size: 16px;
+        }
+
+        hr {
+            border: none;
+            height: 2px;
+            background: linear-gradient(90deg, var(--blue), var(--red));
+            margin: 30px 0;
+        }
+
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #fff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(21, 58, 159, 0.12);
+        }
+
+        th {
+            background: var(--blue);
+            color: #fff;
+            text-align: left;
+            padding: 12px;
+            border: 1px solid var(--blue-dark);
+        }
+
+        td {
+            padding: 10px 12px;
+            border: 1px solid var(--border);
+        }
+
+        tbody tr:nth-child(even) {
+            background: var(--blue-light);
+        }
+
+        tbody tr:hover {
+            background: #dbe5ff;
+        }
+
+        /* Mobile */
+        @media (max-width: 600px) {
+            body {
+                padding: 12px;
+            }
+            h1 {
+                font-size: 22px;
+            }
+            table {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Student Dashboard</h1>
+
+    <h2>Welcome, Student!</h2>
+
+    <h3>My Information</h3>
+    
+<h3>My Attendance Summary</h3>
+
+<p>Present Days: <span id="presentDays">0</span></p>
+
+<p>Absent Days: <span id="absentDays">0</span></p>
+
+<p>Leave Days: <span id="leaveDays">0</span></p>
+
+<p>Attendance Percentage: <span id="percentage">0%</span></p>
+    <p>Name: <span id="studentName">Loading...</span></p>
+    <p>Username: <span id="studentUsername">Loading...</span></p>
+
+    <button id="logoutBtn">Logout</button>
+
+    <h3>Apply for Leave</h3>
+
+<form id="leaveForm">
+
+    <label>Start Date:</label>
+    <input type="date" id="startDate" required>
+
+    <br><br>
+
+    <label>End Date:</label>
+    <input type="date" id="endDate" required>
+
+    <br><br>
+
+    <label>Leave Reason:</label>
+    <br>
+    <textarea
+        id="leaveReason"
+        placeholder="Write your leave reason..."
+        required
+    ></textarea>
+
+    <br><br>
+
+    <button type="submit">Submit Leave Request</button>
+
+</form>
+
+<h3 id="leaveResult">Leave request result yahan show hoga</h3>
+
+
+<hr>
+
+<h2>My Leave Request History</h2>
+
+<table border="1" cellpadding="10">
+
+    <thead>
+        <tr>
+            <th>Start Date</th>
+            <th>End Date</th>
+            <th>Reason</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+
+    <tbody id="myLeaveRequests">
+        <tr>
+            <td colspan="4">Leave requests loading...</td>
+        </tr>
+    </tbody>
+
+</table>
+
+
+<hr>
+
+<h2>My Attendance History</h2>
+
+<table border="1" cellpadding="10">
+
+    <thead>
+        <tr>
+            <th>Attendance Date</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+
+    <tbody id="myAttendanceHistory">
+        <tr>
+            <td colspan="2">Attendance loading...</td>
+        </tr>
+    </tbody>
+
+</table>
+
+
+
+
+    <script>
+        async function loadStudentInfo() {
+
+            try {
+                const response = await fetch("/api/auth/student-check-session");
+                const data = await response.json();
+
+                if (!response.ok) {
+                    document.body.innerHTML = "<h2>Please login first!</h2>";
+                    return;
+                }
+
+                document.getElementById("studentName").innerText =
+                    data.student.name;
+
+                document.getElementById("studentUsername").innerText =
+                    data.student.username;
+
+            } catch (error) {
+                document.getElementById("studentName").innerText =
+                    "Unable to load information";
+            }
+        }
+
+        loadStudentInfo();
+        async function loadAttendanceSummary() {
+
+    try {
+
+        const response = await fetch("/api/attendance/my-summary");
+        const data = await response.json();
+
+        if (!response.ok) {
+            alert(data.message);
+            return;
+        }
+
+        document.getElementById("presentDays").innerText =
+            data.summary.present_days;
+
+        document.getElementById("absentDays").innerText =
+            data.summary.absent_days;
+
+        document.getElementById("leaveDays").innerText =
+            data.summary.leave_days;
+
+        document.getElementById("percentage").innerText =
+            data.summary.percentage + "%";
+
+    } catch (error) {
+
+        console.log("Attendance Error:", error);
+
+    }
+
+}
+
+loadAttendanceSummary();
+
+
+// Student ki Leave Request History load karo
+async function loadMyLeaveRequests() {
+
+    try {
+
+        const response = await fetch("/api/attendance/my-leave-requests");
+        const data = await response.json();
+
+        const table = document.getElementById("myLeaveRequests");
+
+        if (!response.ok) {
+            table.innerHTML =
+                "<tr><td colspan='4'>Please login as student!</td></tr>";
+            return;
+        }
+
+        table.innerHTML = "";
+
+        if (data.requests.length === 0) {
+            table.innerHTML =
+                "<tr><td colspan='4'>No leave requests found!</td></tr>";
+            return;
+        }
+
+        data.requests.forEach(function(request) {
+
+            const row = document.createElement("tr");
+
+            const values = [
+                request.start_date,
+                request.end_date,
+                request.reason,
+                request.status
+            ];
+
+            values.forEach(function(value) {
+
+                const cell = document.createElement("td");
+                cell.textContent = value;
+                row.appendChild(cell);
+
+            });
+
+            table.appendChild(row);
+
+        });
+
+    } catch (error) {
+
+        console.log("My Leave Requests Error:", error);
+
+    }
+
+}
+
+loadMyLeaveRequests();
+
+
+// Student ki Attendance History load karo
+async function loadMyAttendanceHistory() {
+
+    try {
+
+        const response = await fetch("/api/attendance/my-history");
+        const data = await response.json();
+
+        const table = document.getElementById("myAttendanceHistory");
+
+        if (!response.ok) {
+            table.innerHTML =
+                "<tr><td colspan='2'>Please login as student!</td></tr>";
+            return;
+        }
+
+        table.innerHTML = "";
+
+        if (data.records.length === 0) {
+            table.innerHTML =
+                "<tr><td colspan='2'>No attendance records found!</td></tr>";
+            return;
+        }
+
+        data.records.forEach(function(record) {
+
+            const row = document.createElement("tr");
+
+            const dateCell = document.createElement("td");
+            dateCell.textContent = record.attendance_date;
+
+            const statusCell = document.createElement("td");
+            statusCell.textContent = record.status;
+
+            row.appendChild(dateCell);
+            row.appendChild(statusCell);
+
+            table.appendChild(row);
+
+        });
+
+    } catch (error) {
+
+        console.log("Attendance History Error:", error);
+
+    }
+
+}
+
+loadMyAttendanceHistory();
+
+
+
+
+document.getElementById("leaveForm").addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const startDate = document.getElementById("startDate").value;
+    const endDate = document.getElementById("endDate").value;
+    const reason = document.getElementById("leaveReason").value;
+
+    if (startDate > endDate) {
+        document.getElementById("leaveResult").innerText =
+            "End date start date se pehle nahi ho sakti!";
+        return;
+    }
+
+    try {
+
+        const response = await fetch("/api/attendance/leave-request", {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify({
+                start_date: startDate,
+                end_date: endDate,
+                reason: reason
+            })
+
+        });
+
+        const data = await response.json();
+
+        document.getElementById("leaveResult").innerText =
+            data.message;
+
+      if (response.ok) {
+    document.getElementById("leaveForm").reset();
+    loadMyLeaveRequests();
+}
+
+    } catch (error) {
+
+        document.getElementById("leaveResult").innerText =
+            "Leave request submit nahi ho saki!";
+
+        console.log(error);
+
+    }
+
+});
+
+
+        document.getElementById("logoutBtn").addEventListener("click", async function() {
+
+            const response = await fetch("/api/auth/logout", {
+                method: "POST"
+            });
+
+            const data = await response.json();
+
+            alert(data.message);
+
+            window.location.href = "/student-login.html";
+        });
+    </script>
+
+</body>
+</html>

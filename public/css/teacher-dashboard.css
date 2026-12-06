@@ -1,0 +1,300 @@
+
+/* =========================================
+   STUDENT ATTENDANCE - MODERN DASHBOARD
+========================================= */
+
+/* 1. GOOGLE FONT */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+
+/* 2. ROOT VARIABLES */
+:root {
+    --primary: #4f46e5;
+    --primary-dark: #4338ca;
+    --secondary: #0f172a;
+    --background: #f5f7fc;
+    --white: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --success: #16a34a;
+    --danger: #dc2626;
+    --shadow: 0 5px 25px rgba(15, 23, 42, 0.06);
+}
+
+
+/* 3. BASIC RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* 4. BODY */
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--background);
+    color: var(--text);
+    padding: 35px;
+    line-height: 1.6;
+}
+
+
+/* 5. MAIN HEADING */
+h1 {
+    background: linear-gradient(120deg, #0f172a, #312e81);
+    color: white;
+    padding: 32px;
+    border-radius: 18px;
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: -0.7px;
+    box-shadow: 0 12px 30px rgba(49, 46, 129, 0.18);
+    margin-bottom: 35px;
+}
+
+
+/* 6. SECTION HEADINGS */
+h2 {
+    font-size: 23px;
+    font-weight: 700;
+    color: var(--secondary);
+    margin-top: 35px;
+    margin-bottom: 22px;
+    padding-left: 14px;
+    border-left: 5px solid var(--primary);
+}
+
+
+h3 {
+    font-size: 17px;
+    font-weight: 600;
+    color: #334155;
+    margin-top: 22px;
+    margin-bottom: 15px;
+}
+
+
+/* 7. HORIZONTAL LINE */
+hr {
+    border: none;
+    height: 1px;
+    background: var(--border);
+    margin: 35px 0;
+}
+
+
+/* 8. FORMS */
+form {
+    background: var(--white);
+    padding: 28px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    max-width: 650px;
+    box-shadow: var(--shadow);
+}
+
+
+label {
+    display: inline-block;
+    font-size: 14px;
+    font-weight: 600;
+    color: #475569;
+    margin-bottom: 7px;
+}
+
+
+/* 9. INPUT FIELDS */
+input,
+select,
+textarea {
+    width: 100%;
+    max-width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+    background: #ffffff;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: 0.25s ease;
+}
+
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.10);
+}
+
+
+textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+
+/* 10. BUTTONS */
+button {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 11px 18px;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    margin: 4px;
+}
+
+
+button:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 14px rgba(79, 70, 229, 0.22);
+}
+
+
+button:active {
+    transform: translateY(0);
+}
+
+
+/* 11. TABLE DESIGN */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--white);
+    border-radius: 13px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    margin-top: 15px;
+}
+
+
+thead {
+    background: #eef2ff;
+}
+
+
+th {
+    color: #3730a3;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 17px 15px;
+    text-align: left;
+    white-space: nowrap;
+}
+
+
+td {
+    padding: 15px;
+    font-size: 13px;
+    border-bottom: 1px solid #edf0f5;
+    color: #475569;
+}
+
+
+tbody tr {
+    transition: background 0.2s ease;
+}
+
+
+tbody tr:hover {
+    background: #f8faff;
+}
+
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+
+/* 12. TABLE BUTTONS */
+td button {
+    padding: 8px 12px;
+    font-size: 12px;
+}
+
+
+/* 13. ATTENDANCE SELECT */
+.attendanceStatus {
+    max-width: 150px;
+    padding: 9px 12px;
+}
+
+
+/* 14. RESULT MESSAGES */
+#studentResult,
+#result {
+    display: inline-block;
+    color: var(--success);
+    font-size: 14px;
+    font-weight: 600;
+    margin-top: 12px;
+}
+
+
+/* 15. RESPONSIVE DESIGN */
+@media (max-width: 900px) {
+
+    body {
+        padding: 20px;
+    }
+
+    h1 {
+        font-size: 25px;
+        padding: 25px;
+    }
+
+    table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+
+}
+
+
+/* 16. MOBILE DESIGN */
+@media (max-width: 600px) {
+
+    body {
+        padding: 12px;
+    }
+
+    h1 {
+        font-size: 21px;
+        padding: 22px;
+        border-radius: 12px;
+    }
+
+    h2 {
+        font-size: 19px;
+    }
+
+    h3 {
+        font-size: 15px;
+    }
+
+    form {
+        padding: 18px;
+    }
+
+    button {
+        padding: 10px 13px;
+    }
+
+    th,
+    td {
+        padding: 12px;
+    }
+
+}

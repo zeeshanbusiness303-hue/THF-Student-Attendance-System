@@ -1,0 +1,258 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Login</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: #f1f5f9;
+        }
+
+        .left-side {
+            background: linear-gradient(145deg, #172554, #1d4ed8);
+            color: white;
+            padding: 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .left-side h1 {
+            font-size: 38px;
+            margin-bottom: 20px;
+        }
+
+        .left-side p {
+            color: #dbeafe;
+            line-height: 1.8;
+        }
+
+        .right-side {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px;
+        }
+
+        .login-card {
+            width: 100%;
+            max-width: 400px;
+            background: white;
+            padding: 35px;
+            border-radius: 16px;
+            box-shadow: 0 10px 35px rgba(0,0,0,0.08);
+        }
+
+        .login-card h2 {
+            color: #172554;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #64748b;
+            margin-bottom: 28px;
+            line-height: 1.5;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            font-size: 14px;
+            margin-bottom: 8px;
+            color: #1e293b;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            margin-bottom: 20px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 15px;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px #dbeafe;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: #1d4ed8;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #172554;
+        }
+
+        #result {
+            margin-top: 18px;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        .back-home {
+            display: block;
+            margin-top: 22px;
+            color: #2563eb;
+            text-decoration: none;
+            text-align: center;
+        }
+
+        .back-home:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 750px) {
+            body {
+                grid-template-columns: 1fr;
+            }
+
+            .left-side {
+                padding: 35px;
+            }
+
+            .left-side h1 {
+                font-size: 29px;
+            }
+
+            .right-side {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="left-side">
+
+        <h1>Teacher Portal</h1>
+
+        <p>
+            Welcome to your Teacher Attendance Portal.
+            Manage students, mark attendance, review leave
+            requests and manage your classroom records.
+        </p>
+
+    </div>
+
+    <div class="right-side">
+
+        <div class="login-card">
+
+            <h2>Teacher Login</h2>
+
+            <p class="subtitle">
+                Enter your teacher account details to continue.
+            </p>
+
+            <form id="loginForm">
+
+                <label>Username</label>
+
+                <input
+                    type="text"
+                    id="username"
+                    placeholder="Enter teacher username"
+                    required
+                >
+
+                <label>Password</label>
+
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Enter password"
+                    required
+                >
+
+                <button type="submit">Login to Account</button>
+
+            </form>
+
+            <h3 id="result"></h3>
+
+            <a href="index.html" class="back-home">
+                ← Back to Home
+            </a>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        document.getElementById("loginForm").addEventListener("submit", async function(event) {
+
+            event.preventDefault();
+
+            const loginData = {
+                username: document.getElementById("username").value,
+                password: document.getElementById("password").value
+            };
+
+            const result = document.getElementById("result");
+
+            try {
+
+                const response = await fetch("/api/auth/teacher-login", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify(loginData)
+                });
+
+                const data = await response.json();
+
+                result.innerText = data.message;
+
+                if (response.ok) {
+
+                    result.style.color = "green";
+
+                    setTimeout(function() {
+                        window.location.href = "teacher-dashboard.html";
+                    }, 500);
+
+                } else {
+
+                    result.style.color = "red";
+
+                }
+
+            } catch (error) {
+
+                result.innerText = "Server connection failed!";
+                result.style.color = "red";
+
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>
